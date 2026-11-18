@@ -113,6 +113,11 @@ export const links = {
     label: 'Ula',
     external: true,
   },
+  kun: {
+    href: 'https://cal.emre.xyz',
+    label: 'Kün',
+    external: true,
+  },
   emre: {
     href: 'https://emre.xyz',
     label: 'emre.xyz',
@@ -587,6 +592,18 @@ export const products: ProductsContent = {
       screenshot: {
         src: 'src/assets/products/ula.png',
         alt: 'Ula location-based social discovery application overview',
+      },
+    },
+    {
+      name: 'Kün',
+      body: 'An open-source, Nostr-native booking page where people can pick an open time and book an appointment without an account.',
+      href: links.kun.href,
+      external: true,
+      linkLabel: 'Explore Kün ↗',
+      placeholder: 'Kün — Open-source Nostr booking page',
+      screenshot: {
+        src: 'src/assets/products/kun.png',
+        alt: 'Kün open-source Nostr-native appointment booking page overview',
       },
     },
   ],
