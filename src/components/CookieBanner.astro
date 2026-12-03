@@ -23,8 +23,11 @@
           Privacy & Cookie Settings
         </h3>
         <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
-          We use essential cookies to maintain site security and optional performance telemetry to audit and optimize user experiences. See our <a href="/privacy" class="text-brand-blue dark:text-brand-yellow hover:underline font-medium">Privacy Policy</a>.
+          We use essential cookies to maintain site security and optional performance telemetry to audit and optimize user experiences.
         </p>
+        <a href="/privacy" class="inline-flex items-center min-h-[44px] text-xs text-brand-blue dark:text-brand-yellow hover:underline font-medium">
+          Read our Privacy Policy
+        </a>
       </div>
     </div>
 
@@ -32,21 +35,21 @@
     <div class="flex flex-wrap items-center gap-2 pt-1">
       <button 
         id="cookie-accept-all" 
-        class="flex-1 min-w-[120px] px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-brand-yellow text-zinc-950 border border-brand-yellow hover:bg-yellow-400 transition duration-200"
+        class="flex-1 min-w-[120px] min-h-[44px] inline-flex items-center justify-center px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider bg-brand-yellow text-zinc-950 border border-brand-yellow hover:bg-yellow-400 transition duration-200"
       >
         Accept All
       </button>
 
       <button 
         id="cookie-reject-nonessential" 
-        class="flex-1 min-w-[120px] px-4 py-2 rounded-xl text-xs font-semibold uppercase tracking-wider bg-zinc-100 dark:bg-zinc-900 text-zinc-800 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-800 hover:text-zinc-950 dark:hover:text-white transition duration-200"
+        class="flex-1 min-w-[120px] min-h-[44px] inline-flex items-center justify-center px-4 py-2.5 rounded-xl text-xs font-semibold uppercase tracking-wider bg-zinc-100 dark:bg-zinc-900 text-zinc-800 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-800 hover:text-zinc-950 dark:hover:text-white transition duration-200"
       >
         Essential Only
       </button>
 
       <button 
         id="cookie-open-preferences" 
-        class="px-3 py-2 rounded-xl text-xs font-medium text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-200 underline decoration-zinc-300 dark:decoration-zinc-700 underline-offset-4 transition duration-200"
+        class="min-h-[44px] min-w-[44px] inline-flex items-center justify-center px-3 py-2.5 rounded-xl text-xs font-medium text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-200 underline decoration-zinc-300 dark:decoration-zinc-700 underline-offset-4 transition duration-200"
       >
         Preferences
       </button>
@@ -78,7 +81,7 @@
       
       <button 
         id="cookie-modal-close" 
-        class="p-2 text-zinc-500 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white rounded-lg transition"
+        class="min-w-[44px] min-h-[44px] inline-flex items-center justify-center p-2.5 text-zinc-500 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white rounded-lg transition"
         aria-label="Close Modal"
       >
         <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -113,9 +116,9 @@
         </div>
 
         <!-- Custom Switch Toggle -->
-        <label class="relative inline-flex items-center cursor-pointer shrink-0 mt-1">
+        <label class="min-w-[44px] min-h-[44px] inline-flex items-center justify-center cursor-pointer shrink-0">
           <input type="checkbox" id="toggle-analytics" class="sr-only peer" checked />
-          <div class="w-11 h-6 bg-zinc-300 dark:bg-zinc-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white dark:after:bg-zinc-400 after:border-zinc-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-brand-yellow peer-checked:after:bg-zinc-950 peer-checked:after:border-zinc-950"></div>
+          <div class="relative w-11 h-6 bg-zinc-300 dark:bg-zinc-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white dark:after:bg-zinc-400 after:border-zinc-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-brand-yellow peer-checked:after:bg-zinc-950 peer-checked:after:border-zinc-950"></div>
         </label>
       </div>
 
@@ -125,7 +128,7 @@
     <div class="flex items-center gap-3 pt-2">
       <button 
         id="cookie-save-preferences" 
-        class="w-full py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider bg-brand-yellow text-zinc-950 border border-brand-yellow hover:bg-yellow-400 transition duration-200"
+        class="w-full min-h-[44px] inline-flex items-center justify-center py-3 rounded-xl text-xs font-bold uppercase tracking-wider bg-brand-yellow text-zinc-950 border border-brand-yellow hover:bg-yellow-400 transition duration-200"
       >
         Save Choices
       </button>
