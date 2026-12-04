@@ -34,15 +34,15 @@ const allTags = Object.keys(tagCounts).sort((a, b) => tagCounts[b] - tagCounts[a
 
   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
     <!-- Header Section -->
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-10 border-b border-zinc-200 dark:border-zinc-900 mb-12">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-10 border-b border-zinc-200 mb-12">
       <div class="space-y-3 max-w-2xl">
-        <div class="inline-flex items-center gap-2 text-xs font-mono font-bold tracking-widest text-brand-blue dark:text-brand-yellow uppercase">
+        <div class="inline-flex items-center gap-2 text-xs font-mono font-bold tracking-widest text-indigo uppercase">
           <span>// MÜHENDİSLİK GÜNLÜĞÜ</span>
         </div>
-        <h1 class="font-display text-4xl sm:text-5xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
+        <h1 class="font-display text-4xl sm:text-5xl font-bold tracking-tight text-zinc-950">
           Teknik Blog
         </h1>
-        <p class="text-zinc-600 dark:text-zinc-400 text-base sm:text-lg leading-relaxed">
+        <p class="text-zinc-600 text-base sm:text-lg leading-relaxed">
           Yazılım mimarisi, edge computing, Haskell, Rust ve yüksek ölçekli sistemler üzerine teknik yazılar.
         </p>
       </div>
@@ -56,23 +56,23 @@ const allTags = Object.keys(tagCounts).sort((a, b) => tagCounts[b] - tagCounts[a
     <!-- Tags Filter Bar -->
     {allTags.length > 0 && (
       <div class="flex flex-wrap items-center gap-2 mb-10" id="tag-filter-container">
-        <span class="text-xs font-mono text-zinc-600 dark:text-zinc-500 uppercase mr-1">Konular:</span>
+        <span class="text-xs font-mono text-zinc-600 uppercase mr-1">Konular:</span>
         <button
           type="button"
           data-tag="all"
-          class="tag-filter-btn active inline-flex items-center justify-center min-h-[48px] text-xs font-mono px-3 py-2 rounded-full transition-all duration-200 cursor-pointer border font-semibold bg-brand-yellow text-zinc-950 border-brand-yellow shadow-[0_0_12px_rgba(254,197,0,0.2)]"
+          class="tag-filter-btn active inline-flex items-center justify-center min-h-[48px] text-xs font-mono px-3 py-2 rounded-full transition-all duration-200 cursor-pointer border font-semibold bg-ink text-ivory border-ink"
           aria-pressed="true"
         >
-          ⚡ Tümü <span class="ml-1 opacity-75 font-normal">({posts.length})</span>
+          ⚡ Tümü <span class="ml-1 font-normal">({posts.length})</span>
         </button>
         {allTags.map((tag) => (
           <button
             type="button"
             data-tag={tag.toLowerCase()}
-            class="tag-filter-btn inline-flex items-center justify-center min-h-[48px] text-xs font-mono px-3 py-2 rounded-full transition-all duration-200 cursor-pointer border bg-zinc-100 dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-zinc-50 hover:border-zinc-300 dark:hover:border-zinc-700"
+            class="tag-filter-btn inline-flex items-center justify-center min-h-[48px] text-xs font-mono px-3 py-2 rounded-full transition-all duration-200 cursor-pointer border bg-zinc-100 border-zinc-200 text-zinc-700 hover:text-zinc-950 hover:border-zinc-300"
             aria-pressed="false"
           >
-            #{tag} <span class="ml-1 text-[11px] opacity-60">({tagCounts[tag]})</span>
+            #{tag} <span class="ml-1 text-[11px] font-normal">({tagCounts[tag]})</span>
           </button>
         ))}
       </div>
@@ -87,25 +87,25 @@ const allTags = Object.keys(tagCounts).sort((a, b) => tagCounts[b] - tagCounts[a
       </div>
     ) : (
       <div class="text-center py-20 glow-card rounded-2xl p-8 mb-16">
-        <p class="text-zinc-400 text-base">Henüz yayınlanmış yazı bulunmamaktadır.</p>
+        <p class="text-zinc-600 text-base">Henüz yayınlanmış yazı bulunmamaktadır.</p>
       </div>
     )}
 
     <!-- Filter Empty State -->
     <div id="no-tag-results" class="hidden text-center py-16 glow-card rounded-2xl p-8 mb-16">
-      <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-zinc-100 dark:bg-zinc-900 text-zinc-400 dark:text-zinc-500 mb-4">
+      <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-zinc-100 text-zinc-600 mb-4">
         <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
         </svg>
       </div>
-      <h2 class="font-display text-xl font-bold text-zinc-900 dark:text-zinc-100 mb-2">Eşleşen yazı bulunamadı</h2>
-      <p class="text-zinc-600 dark:text-zinc-400 text-sm max-w-md mx-auto mb-6">
-        <span id="active-tag-name" class="font-mono font-bold text-brand-blue dark:text-brand-yellow"></span> konusuyla ilgili yayınlanmış yazı bulunmamaktadır.
+      <h2 class="font-display text-xl font-bold text-zinc-900 mb-2">Eşleşen yazı bulunamadı</h2>
+      <p class="text-zinc-600 text-sm max-w-md mx-auto mb-6">
+        <span id="active-tag-name" class="font-mono font-bold text-indigo"></span> konusuyla ilgili yayınlanmış yazı bulunmamaktadır.
       </p>
       <button
         type="button"
         id="clear-tag-filter"
-        class="inline-flex items-center justify-center gap-2 min-h-[48px] px-5 py-2.5 rounded-full text-xs font-mono font-semibold uppercase tracking-wider bg-brand-yellow text-zinc-950 hover:opacity-90 transition duration-200"
+        class="inline-flex items-center justify-center gap-2 min-h-[48px] px-5 py-2.5 rounded-full text-xs font-mono font-semibold uppercase tracking-wider bg-ink text-ivory hover:bg-indigo transition duration-200"
       >
         <span>Tüm Yazıları Göster</span>
       </button>
@@ -155,9 +155,9 @@ const allTags = Object.keys(tagCounts).sort((a, b) => tagCounts[b] - tagCounts[a
 
         btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
         if (isActive) {
-          btn.className = 'tag-filter-btn active inline-flex items-center justify-center min-h-[48px] text-xs font-mono px-3 py-2 rounded-full transition-all duration-200 cursor-pointer border font-semibold bg-brand-yellow text-zinc-950 border-brand-yellow shadow-[0_0_12px_rgba(254,197,0,0.2)]';
+          btn.className = 'tag-filter-btn active inline-flex items-center justify-center min-h-[48px] text-xs font-mono px-3 py-2 rounded-full transition-all duration-200 cursor-pointer border font-semibold bg-ink text-ivory border-ink';
         } else {
-          btn.className = 'tag-filter-btn inline-flex items-center justify-center min-h-[48px] text-xs font-mono px-3 py-2 rounded-full transition-all duration-200 cursor-pointer border bg-zinc-100 dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-zinc-50 hover:border-zinc-300 dark:hover:border-zinc-700';
+          btn.className = 'tag-filter-btn inline-flex items-center justify-center min-h-[48px] text-xs font-mono px-3 py-2 rounded-full transition-all duration-200 cursor-pointer border bg-zinc-100 border-zinc-200 text-zinc-700 hover:text-zinc-950 hover:border-zinc-300';
         }
       });
 
