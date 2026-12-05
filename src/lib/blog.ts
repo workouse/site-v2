@@ -7,11 +7,11 @@ export type SupportedLang = 'en' | 'tr';
  * Get all non-draft blog posts sorted by publish date (newest first).
  */
 export async function getAllBlogPosts(): Promise<BlogPost[]> {
-  const posts = await getCollection('blog', (entry) => {
+  const posts = await getCollection('blog', (entry:BlogPost) => {
     return import.meta.env.PROD ? !entry.data.draft : true;
   });
 
-  return posts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+  return posts.sort((a:BlogPost, b:BlogPost) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 }
 
 /**
