@@ -47,7 +47,7 @@ const navGroups = [
 ];
 ---
 
-<footer class="site-footer" data-site-footer>
+<footer class="site-footer" data-site-footer data-surface="ink">
   <div class="site-footer__links">
     <section class="site-footer__contact" aria-label="Studio contact">
       <WorkouseLockup tone="ivory" href="/" />
@@ -108,6 +108,7 @@ const navGroups = [
     --footer-ivory: #faf8f4;
     --footer-border: #53658e;
     --footer-focus-ivory: #faf8f4;
+    --focus-color: var(--focus-color-on-ink, var(--surface-page, #faf8f4));
 
     box-sizing: border-box;
     display: flex;
@@ -195,8 +196,8 @@ const navGroups = [
   }
 
   .site-footer__cookie-button:focus-visible {
-    outline: 2px solid var(--footer-focus-ivory);
-    outline-offset: 3px;
+    outline: var(--focus-width, 2px) solid var(--focus-color, var(--footer-focus-ivory));
+    outline-offset: var(--focus-offset, 3px);
   }
 
   .site-footer__signature {
