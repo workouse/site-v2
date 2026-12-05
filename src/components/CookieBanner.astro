@@ -4,7 +4,7 @@
 <!-- Cookie Consent Banner Container -->
 <div 
   id="cookie-consent-banner" 
-  class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:bottom-6 z-[100] max-w-lg w-full transition-all duration-500 transform translate-y-20 opacity-0 pointer-events-none"
+  class="fixed bottom-16 left-16 right-16 sm:left-auto sm:right-6 sm:bottom-6 z-[100] max-w-lg w-auto sm:w-full transition-all duration-500 transform translate-y-20 opacity-0 pointer-events-none"
   role="region"
   aria-label="Cookie Consent Banner"
 >
@@ -61,7 +61,7 @@
 <!-- Preferences Modal Backdrop & Dialog -->
 <div 
   id="cookie-modal-backdrop"
-  class="fixed inset-0 z-[110] bg-zinc-950/80 backdrop-blur-md hidden transition-opacity duration-300 opacity-0 items-center justify-center p-4"
+  class="fixed inset-0 z-[110] bg-zinc-950/80 backdrop-blur-md hidden transition-opacity duration-300 opacity-0 items-center justify-center p-16"
   role="dialog"
   aria-modal="true"
   aria-labelledby="cookie-modal-title"
@@ -216,6 +216,7 @@
         toggleAnalytics.checked = consent ? consent.analytics : true;
       }
       modalBackdrop.classList.remove('hidden');
+      modalBackdrop.classList.add('flex');
       requestAnimationFrame(() => {
         modalBackdrop.classList.remove('opacity-0');
         modalContent.classList.remove('scale-95');
@@ -230,6 +231,7 @@
       modalContent.classList.add('scale-95');
       setTimeout(() => {
         modalBackdrop.classList.add('hidden');
+        modalBackdrop.classList.remove('flex');
       }, 300);
     }
 
@@ -285,3 +287,9 @@
     });
   })();
 </script>
+
+<style>
+  #cookie-modal-backdrop {
+    -webkit-backdrop-filter: blur(12px);
+  }
+</style>
