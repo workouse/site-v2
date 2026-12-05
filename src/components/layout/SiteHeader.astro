@@ -7,8 +7,10 @@
  * Compact (<1024px): a Menu/Close toggle reveals a full-width panel below the bar.
  *
  * Without JavaScript every destination stays reachable: disclosure panels and the
- * mobile menu render as static lists. `src/scripts/nav.ts` adds the disclosure
- * behavior once `data-enhanced` is set on the header.
+ * mobile menu render as static lists. When JavaScript is enabled, a tiny inline
+ * script stamps `data-enhanced` synchronously before the header bar and menus
+ * parse so mobile/desktop panels never paint in-flow and cause CLS, and
+ * `src/scripts/nav.ts` wires up the disclosure and toggle interactions.
  *
  * Content comes from `src/data/site.ts` (`nav`, `links`). The page should render
  * `<main id="main">` for the skip link to resolve.
@@ -44,6 +46,12 @@ const isMobileGroup = (entry: NavMobileEntry): entry is NavMobileGroup =>
 
 <header class="site-header" data-site-header>
   <a class="skip-link" href={SKIP_LINK_HREF}>{SKIP_LINK_LABEL}</a>
+  <script is:inline>
+    (() => {
+      const header = document.currentScript?.closest('[data-site-header]');
+      if (header instanceof HTMLElement) header.setAttribute('data-enhanced', '');
+    })();
+  </script>
 
   <div class="site-header__bar">
     <WorkouseLockup href="/" />
